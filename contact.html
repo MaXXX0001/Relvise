@@ -98,18 +98,18 @@
     <section class="page__contact-form contact-form">
       <div class="conteiner">
         <div class="contact-form__inner">
-          <form class="contact-form__form">
+          <form class="contact-form__form" action="#" method="post">
             <h3 class="contact-form__title">Send a message</h3>
             <div class="contact-form__row">
               <div class="contact-form__column">
-                <input type="text" class="contact-form__input" placeholder="Full Name">
+                <input type="text" class="contact-form__input" name="full_name" placeholder="Full Name" required minlength="2">
               </div>
               <div class="contact-form__column">
-                <input type="email" class="contact-form__input" placeholder="Email">
+                <input type="email" class="contact-form__input" name="email" placeholder="Email" required>
               </div>
             </div>
-            <input type="text" class="contact-form__input" placeholder="Subject">
-            <textarea class="contact-form__textarea" placeholder="Your Message"></textarea>
+            <input type="text" class="contact-form__input" name="subject" placeholder="Subject" required minlength="3">
+            <textarea class="contact-form__textarea" name="message" placeholder="Your Message" required minlength="10"></textarea>
             <button type="submit" class="contact-form__button">Send Message</button>
           </form>
           <div class="contact-form__map">
@@ -151,6 +151,8 @@
 
 <script type="text/javascript" src="https://code.jquery.com/jquery-3.5.1.min.js"></script>
 <script type="text/javascript" src="source/js/burger.js"></script>
+<script type="text/javascript" src="source/js/search.js"></script>
+<script type="text/javascript" src="source/js/validation.js"></script>
 </body>
 
 </html>

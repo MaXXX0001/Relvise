@@ -1,7 +1,5 @@
 function checkScroll() {
 
-    // Переменные
-
     const header = document.querySelector('.header');
     const header__burger = document.querySelector('.header__burger');
     const conteiner = document.querySelector('.header-container');
