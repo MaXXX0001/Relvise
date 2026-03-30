@@ -1,0 +1,24 @@
+extends layout
+
+block content
+  main
+
+    //- Intro
+    section.page__intro.intro
+      div.conteiner
+        div.intro__inner_product
+          div.intro__text.intro-text
+            div.intro-text__title.anim-item.anim-no-hide Наші продукти
+            div.intro-text__suptitle.anim-item.anim-no-hide Ознайомтеся з нашим широким асортиментом продуктів, створених, щоб задовольнити ваші потреби.
+
+    //- Products
+    section.page__products.products
+      div.conteiner
+        div.products__inner
+          each product in products
+            div.products__item
+              img(src=product.img, alt=product.title)
+              div.products__content
+                h3.products__title= product.title
+                p.products__description= product.description
+                a.products__button(href="#") Дізнатися більше

@@ -1,0 +1,157 @@
+extends layout
+
+block content
+  main
+
+    //- Intro
+    section.page__intro.intro
+      div.conteiner
+        div.intro__inner
+          div.intro__text.intro-text
+            div.intro-text__title.anim-item.anim-no-hide Фінансові та консалтингові рішення
+            div.intro-text__suptitle.anim-item.anim-no-hide Ми знаємо, як поводяться великі системи, але й розуміємо нюанси на малому масштабі.
+          div.intro__buttons.intro-buttons
+            a.intro-buttons__button.intro-buttons__button_orange.open-popup(href="#") Отримати консультацію
+            a.intro-buttons__button.intro-buttons__button_blue(href="#") Дізнатися більше
+      div.intro__image.ibg
+        img(src="/source/img/intro/intro.jpg", alt="Вступне зображення")
+      div.popup__bg
+        div.popup
+          span.close-popup
+          form.popup__form.form(action="#", method="post")
+            input.form__input(type="text", name="user_name", placeholder="Ваше ім'я", aria-label="Ваше ім'я", required, minlength="2")
+            input.form__input(type="email", name="user_email", placeholder="Електронна пошта", aria-label="Електронна пошта", required)
+            input.form__input(type="text", name="user_message", placeholder="Ваше повідомлення", aria-label="Ваше повідомлення", required, minlength="10")
+            button.form__button.button(type="submit") Надіслати повідомлення
+
+    //- Services
+    section.page__services.services
+      div.conteiner
+        div.services__inner
+          each service in services
+            div.services__column
+              div(class="services__item services-item" + (service.modifier ? ' services__item_' + service.modifier : ''))
+                div.services-item__img
+                  img(src=service.img, alt=service.title)
+                div.services-item__title= service.title
+                div.services-item__text= service.text
+
+    //- Statistics
+    section.page__statistik.statistik
+      div.conteiner
+        div.statistik__header.block-header
+          div.block-header__title.anim-item.anim-no-hide Створюємо кращий досвід
+          div.block-header__suptitle.anim-item.anim-no-hide
+            | Допомагаємо розв'язати конфлікт між
+            br
+            | двома великими напрямами класичної фізики: ньютонівською механікою
+        div.statistik__inner
+          each stat in statistics
+            div.statistik__column
+              div.statistik__item.statistik-item
+                div.statistik-item__img
+                  img(src=stat.img, alt=stat.number)
+                div.statistik-item__number= stat.number
+                div.statistik-item__text= stat.text
+
+    //- Practice
+    section.page__practice.practice
+      div.conteiner
+        div.practice__header.block-header
+          div.block-header__title.anim-item.anim-no-hide Практичні кейси
+          div.block-header__suptitle.anim-item.anim-no-hide
+            | Допомагаємо розв'язати конфлікт між
+            br
+            | двома великими напрямами класичної фізики: ньютонівською механікою
+        div.practice__inner
+          each item in practice
+            div.practice__column
+              div.practice__item.practice-item
+                div.practice-item__content
+                  div.practice-item__title
+                    a(href="#")= item.title
+                  div.practice-item__text= item.text
+                div.practice-item__img.ibg
+                  img(src=item.img, alt=item.title)
+                  div.practice-item__img_hover
+                    a(href="#") Читати далі
+
+    //- About
+    section.page__aboutwe.aboutwe
+      div.conteiner
+        div.aboutwe__header.block-header
+          div.block-header__title.anim-item.anim-no-hide Хто ми
+          div.block-header__suptitle.anim-item.anim-no-hide
+            | Допомагаємо розв'язати конфлікт між двома великими напрямами
+            br
+            | класичної фізики: ньютонівською механікою
+        div.aboutwe__inner.aboutwe-items
+          div.aboutwe-items__video
+            iframe(src="https://www.youtube.com/embed/vDYP6AKw8bk", title="Відео на YouTube", allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture", allowfullscreen)
+          div.aboutwe-items__text.aboutwe-text
+            div.aboutwe-text__block-header.header-block
+              div.header-block__title Найбільш надійні у своїй сфері
+              div.header-block__suptitle
+                | Більшість календарів створено для команд. Slate
+                | розроблено для фрилансерів, які хочуть
+                | простий спосіб планувати свій графік.
+            div.aboutwe-text__characteristic.characteristic
+              each char in characteristics
+                div.characteristic__item.characteristic-item
+                  div.characteristic-item__img
+                    img(src=char.img, alt="Іконка")
+                  div.characteristic-item__content.characteristic-item-content
+                    div.characteristic-item-content__text= char.text
+                    div.characteristic-item-content__suptext= char.suptext
+
+    //- Companies
+    section.page__companies.companies
+      div.companies__conteiner.conteiner
+        div.companies__inner
+          each company in companies
+            div.companies__item
+              img(src=company.img, alt=company.alt)
+
+    //- Subscribe
+    section.page__subscribe.subscribe
+      div.conteiner.conteiner_subscribe
+        div.subscribe__inner
+          div.subscribe__items.subscribe-items
+            div.subscribe-items__text Підпишіться на останні новини
+            form.subscribe-items__form.form-items
+              input.form-items__search(type="email", name="q", placeholder="Ваша електронна пошта", aria-label="Ваша електронна пошта", required)
+              button.form-items__button(type="submit") Підписатися
+
+    //- Support
+    section.page__support.support
+      div.conteiner
+        div.support__header.block-header
+          div.block-header__title.anim-item.anim-no-hide Зв'яжіться з нами
+          div.block-header__suptitle.anim-item.anim-no-hide
+            | Допомагаємо розв'язати конфлікт між
+            br
+            | двома великими напрямами класичної фізики: ньютонівською механікою
+        div.support__inner.support-cards
+          each card in support
+            div(class="support-cards__colums" + (card.modifier ? ' support-cards__colums_' + card.modifier : ''))
+              div.support-cards__items.support-cards-item
+                div.support-cards-item__img
+                  img(src=card.img, alt=card.alt)
+                div.support-cards-item__contact
+                  a.support-cards-item__contact.support-cards-item__contact_email(href="mailto:" + card.email1)= card.email1
+                  a.support-cards-item__contact.support-cards-item__contact_email(href="mailto:" + card.email2)= card.email2
+                div.support-cards-item__text Отримати підтримку
+                a.support-cards-item__button(href="#") Надіслати запит
+
+    //- Contact CTA
+    section.page__contact.contact
+      div.conteiner
+        div.contact__inner
+          div.contact__items.contact-item
+            div.contact-item__text.contact-item-text
+              div.contact-item-text__title.anim-item.anim-no-hide Консалтингова агенція для вашого бізнесу
+              div.contact-item-text__suptitle.anim-item.anim-no-hide Швидке рішення для складних задач
+            a.contact-item__buttom(href="#") Зв'язатися з нами
+
+block scripts
+  script(type="text/javascript", src="/js/popup.js")

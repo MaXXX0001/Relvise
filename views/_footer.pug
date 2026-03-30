@@ -1,0 +1,39 @@
+footer.page__footer.footer
+  div.footer__top.footer-top
+    div.conteiner
+      div.footer-top__inner.footer-top-items
+        each col in footerColumns
+          div.footer-top-items__column.footer-column-item
+            div.footer-column-item__title= col.title
+            nav.footer-column-item__nav.footer-nav
+              ul.footer-nav__list
+                each link in col.links
+                  li.footer-nav__item
+                    a.footer-nav__link(href="#")= link
+        div.footer-top-items__column.footer-column-item
+          div.footer-column-item__title Контакти
+          nav.footer-column-item__nav.footer-nav
+            ul.footer-nav__list
+              li.footer-nav__item.footer-nav__item_img-tel
+                a.footer-nav__link(href="tel:4805550103") (480) 555-0103
+              li.footer-nav__item.footer-nav__item_img-loc
+                a.footer-nav__link(href="#") 4517 Washington Ave. Manchester, Kentucky 39495
+              li.footer-nav__item.footer-nav__item_img-email
+                a.footer-nav__link(href="mailto:debra.holt@example.com") debra.holt@example.com
+  div.footer__bottom.footer-bottom
+    div.conteiner
+      div.footer-bottom__inner.footer-bottom-items
+        div.footer-bottom-items__text Зроблено Alienin Maksym
+        div.footer-bottom-items__social.footer-bottom-social-items
+          div.footer-bottom-social-items__item
+            a(href="#")
+              img(src="/source/img/footer/footer-bottom/fb.svg", alt="Facebook")
+          div.footer-bottom-social-items__item
+            a(href="#")
+              img(src="/source/img/footer/footer-bottom/inst.svg", alt="Instagram")
+          div.footer-bottom-social-items__item
+            a(href="#")
+              img(src="/source/img/footer/footer-bottom/twitter.svg", alt="Twitter")
+          div.footer-bottom-social-items__item
+            a(href="#")
+              img(src="/source/img/footer/footer-bottom/youtube.svg", alt="YouTube")

@@ -2375,8 +2375,11 @@ mark.search-highlight {
   border-radius: 2px;
 }
 
+@media (max-width: 972px) {
+  .search-widget { top: auto; bottom: 16px; }
+}
 @media (max-width: 480px) {
-  .search-widget { left: 10px; right: 10px; }
+  .search-widget { left: 10px; right: 10px; bottom: 10px; }
   .search-widget__inner { padding: 6px; }
   .search-widget__input { flex: 1 1 auto; width: auto; }
 }

@@ -1,0 +1,29 @@
+extends layout
+
+block content
+  main
+
+    //- Intro
+    section.page__intro.intro
+      div.conteiner
+        div.intro__inner_pricing
+          div.intro__text.intro-text
+            div.intro-text__title.anim-item.anim-no-hide Наші тарифні плани
+            div.intro-text__suptitle.anim-item.anim-no-hide Оберіть ідеальний план для потреб і бюджету вашого бізнесу
+
+    //- Pricing
+    section.page__pricing.pricing
+      div.conteiner
+        div.pricing__inner
+          each plan in plans
+            div(class="pricing__item" + (plan.featured ? ' pricing__item_featured' : ''))
+              div.pricing__header
+                h3.pricing__title= plan.title
+                div.pricing__price
+                  | #{plan.price}
+                  span= plan.period
+              div.pricing__content
+                ul.pricing__features
+                  each feature in plan.features
+                    li.pricing__feature= feature
+                a.pricing__button(href="#") Обрати план
