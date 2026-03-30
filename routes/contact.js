@@ -22,10 +22,18 @@ const contactInfo = [
   }
 ]
 
+const footerColumns = [
+  { title: 'Про компанію', links: ['Про нас', 'Кар\'єра', 'Ми наймаємо', 'Блог'] },
+  { title: 'Правова інформація', links: ['Про нас', 'Кар\'єра', 'Ми наймаємо', 'Блог'] },
+  { title: 'Можливості', links: ['Маркетинг для бізнесу', 'Аналітика користувачів', 'Онлайн-чат', 'Необмежена підтримка'] },
+  { title: 'Ресурси', links: ['iOS та Android', 'Дивитися демо', 'Клієнти', 'API'] }
+]
+
 router.get('/', (req, res) => {
   res.render('contact', {
     title: 'Контакти — Relvise',
-    contactInfo
+    contactInfo,
+    footerColumns
   })
 })
 
