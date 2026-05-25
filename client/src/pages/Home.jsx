@@ -1,8 +1,34 @@
-import { useState } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import Modal from '../components/Modal';
+import useCountUp from '../hooks/useCountUp';
+
+const statsItems = [
+  { img: '1', target: 972, suffix: ' +', text: 'Consumer Products' },
+  { img: '2', target: 181, suffix: ' +', text: 'Financial Services' },
+  { img: '3', target: 98,  suffix: '%',  text: 'Ecology' },
+  { img: '4', target: 746, suffix: ' +', text: 'Business & Finance' },
+];
+
+function StatCounter({ target, suffix, isRunning }) {
+  const count = useCountUp(target, 2000, isRunning);
+  return <>{count}{suffix}</>;
+}
 
 export default function Home() {
   const [modalOpen, setModalOpen] = useState(false);
+  const [statsStarted, setStatsStarted] = useState(false);
+  const statsRef = useRef(null);
+
+  useEffect(() => {
+    const el = statsRef.current;
+    if (!el) return;
+    const observer = new IntersectionObserver(
+      ([entry]) => { if (entry.isIntersecting) { setStatsStarted(true); observer.disconnect(); } },
+      { threshold: 0.3 }
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
 
   return (
     <main>
@@ -61,17 +87,14 @@ export default function Home() {
             <div className="block-header__title anim-item anim-no-hide">Creating a Better Experience</div>
             <div className="block-header__suptitle anim-item anim-no-hide">We help resolve the conflict between two major directions of classical physics: Newtonian mechanics and quantum theory.</div>
           </div>
-          <div className="statistik__inner">
-            {[
-              { img: '1', num: '972 +', text: 'Consumer Products' },
-              { img: '2', num: '181 +', text: 'Financial Services' },
-              { img: '3', num: '98%', text: 'Ecology' },
-              { img: '4', num: '746 +', text: 'Business & Finance' },
-            ].map(s => (
+          <div className="statistik__inner" ref={statsRef}>
+            {statsItems.map(s => (
               <div key={s.img} className="statistik__column">
                 <div className="statistik__item statistik-item">
                   <div className="statistik-item__img"><img src={`/source/img/statistik/${s.img}.png`} alt={s.text} /></div>
-                  <div className="statistik-item__number">{s.num}</div>
+                  <div className="statistik-item__number">
+                    <StatCounter target={s.target} suffix={s.suffix} isRunning={statsStarted} />
+                  </div>
                   <div className="statistik-item__text">{s.text}</div>
                 </div>
               </div>

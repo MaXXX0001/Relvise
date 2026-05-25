@@ -1,4 +1,5 @@
 import useFormValidation from '../hooks/useFormValidation';
+import { useToast } from '../context/ToastContext';
 
 const initialValues = { full_name: '', email: '', subject: '', message: '' };
 
@@ -16,6 +17,7 @@ function validate(values) {
 }
 
 export default function Contact() {
+  const showToast = useToast();
   const { values, errors, touched, handleChange, handleBlur, handleSubmit, reset } = useFormValidation(
     initialValues,
     validate,
@@ -27,10 +29,10 @@ export default function Contact() {
       });
       if (res.ok) {
         reset();
-        alert('Message sent successfully!');
+        showToast('Message sent successfully!', 'success');
       } else {
         const data = await res.json();
-        alert(data.error || 'Failed to send message');
+        showToast(data.error || 'Failed to send message', 'error');
       }
     }
   );

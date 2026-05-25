@@ -1,5 +1,6 @@
 import { useEffect } from 'react';
 import useFormValidation from '../hooks/useFormValidation';
+import { useToast } from '../context/ToastContext';
 
 const initialValues = { user_name: '', user_email: '', user_message: '' };
 
@@ -15,11 +16,12 @@ function validate(values) {
 }
 
 export default function Modal({ isOpen, onClose }) {
+  const showToast = useToast();
   const { values, errors, touched, handleChange, handleBlur, handleSubmit, reset } = useFormValidation(
     initialValues,
     validate,
     () => {
-      alert('Message sent!');
+      showToast('Message sent!', 'success');
       reset();
       onClose();
     }
